@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.4)
+cmake_minimum_required(VERSION 3.5)
 project(urqmd-afterburner Fortran)
 
 # default build type: Release
@@ -19,18 +19,20 @@ message(STATUS "Install prefix: ${CMAKE_INSTALL_PREFIX}")
 # By default, optimize for the system's native architecture.  Disable via the
 # NATIVE option.  In addition, detect if another architecture flag is already
 # set and do not override it.
-option(NATIVE "compile for native architecture" ON)
+option(NATIVE "compile for native architecture" OFF)
 if(NATIVE)
   if(CMAKE_Fortran_COMPILER_ID STREQUAL "Intel")
     # Intel compiler: search for -m, -x, -ax flags; if not found add -xHost.
     if(NOT CMAKE_Fortran_FLAGS MATCHES "(^| )-(m|x|ax)[^ ]+")
-      string(APPEND CMAKE_Fortran_FLAGS " -xHost -save")
+#string(APPEND CMAKE_Fortran_FLAGS " -xHost -save")
+      string(APPEND CMAKE_Fortran_FLAGS " -xHost")
     endif()
   else()
     # All other compilers (gcc-like): search for -m flags;
     # if not found add -march=native.
     if(NOT CMAKE_Fortran_FLAGS MATCHES "(^| )-m[^ ]+")
-      string(APPEND CMAKE_Fortran_FLAGS " -march=native -fno-automatic -fallow-argument-mismatch")
+      string(APPEND CMAKE_Fortran_FLAGS " -march=native")
+#string(APPEND CMAKE_Fortran_FLAGS " -march=native -fno-automatic -fallow-argument-mismatch")
     endif()
   endif()
 endif()
